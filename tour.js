@@ -70,7 +70,7 @@ const STEPS = [
   {
     target: "#matrix",
     title: "1 · The matrix: who changed, and when?",
-    text: "Each <strong>row</strong> is a country and each <strong>column</strong> a year. Red squares mean women's participation fell compared with 1990; blue means it rose. <span class='mng-text'>★ Mongolia</span>, our focus country, is outlined in green. Notice China's row turning deep red and Germany's turning blue, while Mongolia stays pale (almost no change).",
+    text: "Each <strong>row</strong> is a country and each <strong>column</strong> a year. Deep red squares mean women's participation fell compared with 1990; purple means it rose. <span class='mng-text'>★ Mongolia</span>, our focus country, is outlined in gold. Notice China's row turning deep red and Germany's turning purple, while Mongolia stays pale (almost no change).",
   },
   {
     target: "#card-matrix .card-head > label",
@@ -92,7 +92,7 @@ const STEPS = [
   {
     target: "#card-line",
     title: "3 · The line chart: Mongolia vs. another country",
-    text: "<span class='mng-text'>Green is always Mongolia</span>; <strong style='color:#e8702a'>orange</strong> is the country you selected; gray lines are the others for context. <strong>Drag across the chart</strong> to move the year for the whole page. Switch to <strong>Women vs. men</strong> to see the gender gap as a shaded band. The ▼ markers are sourced events in Mongolia.",
+    text: "<span class='mng-text'>Gold is always Mongolia</span>; <strong style='color:#b3122e'>red</strong> is the country you selected; pale pink lines are the others for context. <strong>Drag across the chart</strong> to move the year for the whole page. Switch to <strong>Women vs. men</strong> to see the gender gap as a shaded band. The ▼ markers are sourced events in Mongolia.",
     before: async () => { setRadio("line-mode", "female"); await wait(200); },
   },
   {

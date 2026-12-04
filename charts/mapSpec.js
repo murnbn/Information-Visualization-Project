@@ -29,13 +29,12 @@ function mapSpec(rows, state, countries) {
         mark: { type: "geoshape", stroke: "#fff", strokeWidth: 0.4, invalid: null, cursor: "pointer" },
         encoding: {
           color: {
-            condition: { test: "!isValid(datum.iso3)", value: "#efefef" },
+            condition: { test: "!isValid(datum.iso3)", value: COLORS.nodata },
             field: "value", type: "quantitative",
-            scale: Object.assign({ scheme: m.scheme, domain: m.domain, clamp: true },
-                                 m.domainMid !== undefined ? { domainMid: m.domainMid } : {}),
+            scale: { range: m.range, domain: m.domain, clamp: true },
             legend: { title: `${m.label}, ${state.year}`, orient: "bottom", gradientLength: 220, titleLimit: 400, direction: "horizontal" },
           },
-          stroke: { condition: { test: "isValid(datum.iso3)", value: "#444" }, value: "#fff" },
+          stroke: { condition: { test: "isValid(datum.iso3)", value: "#6e4a57" }, value: "#fff" },
           strokeWidth: { condition: { test: "isValid(datum.iso3)", value: 0.9 }, value: 0.4 },
           tooltip: [
             { field: "country", title: "Country" },
@@ -54,7 +53,7 @@ function mapSpec(rows, state, countries) {
         name: "overlay_selected",
         data: geo,
         transform: [{ filter: `datum.id === '${selNum}' && datum.id !== '496'` }],
-        mark: { type: "geoshape", fill: null, stroke: "#111", strokeWidth: 2.2 },
+        mark: { type: "geoshape", fill: null, stroke: COLORS.selected, strokeWidth: 2.4 },
       },
       {
         name: "overlay_labels",
@@ -66,7 +65,7 @@ function mapSpec(rows, state, countries) {
       {
         name: "overlay_labels_ink",
         data: { values: labels },
-        mark: { type: "text", fontWeight: "bold", fontSize: 11, dy: -12, color: "#111" },
+        mark: { type: "text", fontWeight: "bold", fontSize: 11, dy: -12, color: COLORS.ink },
         encoding: { longitude: { field: "lon", type: "quantitative" }, latitude: { field: "lat", type: "quantitative" },
                     text: { field: "country" } },
       },

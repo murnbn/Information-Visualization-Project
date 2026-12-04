@@ -14,7 +14,15 @@ const state = {
 };
 
 let DATA = [], EVENTS = [], META = null, ORDER = [], CONTEXT = [];
-const views = {};          // vega-embed results, one per chart
+const views = {};
+// Shared Vega-Lite styling for the warm pink theme.
+const THEME = {
+  background: "transparent",
+  font: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+  axis: { labelColor: "#5a3442", titleColor: "#4a2232", gridColor: "#f3dde4", domainColor: "#dcb7c3", tickColor: "#dcb7c3" },
+  legend: { labelColor: "#5a3442", titleColor: "#4a2232" },
+  text: { color: "#3b1a26" },
+};          // vega-embed results, one per chart
 const $ = (id) => document.getElementById(id);
 
 // Overlay layers (outlines, labels) are drawn on top of clickable marks.
@@ -30,7 +38,7 @@ function patch(vgSpec) {
 
 async function embed(id, spec) {
   if (views[id]) views[id].finalize();
-  views[id] = await vegaEmbed(`#${id}`, spec, { actions: false, renderer: "svg", patch });
+  views[id] = await vegaEmbed(`#${id}`, spec, { actions: false, renderer: "svg", patch, config: THEME });
   return views[id].view;
 }
 
@@ -77,8 +85,8 @@ let dragging = false;
 async function renderLine() {
   const view = await embed("line", lineSpec(DATA, EVENTS, state));
   $("line-hint").textContent = state.lineMode === "female"
-    ? "Green = Mongolia, orange = selected country, gray = others. Click a line to select that country; drag across the chart to change the year. ▼ marks sourced events in Mongolia (hover for details)."
-    : "Solid = women, dashed = men; shading = gender gap. Green = Mongolia, orange = selected country. Drag across the chart to change the year.";
+    ? "Gold = Mongolia, red = selected country, pale pink = others. Click a line to select that country; drag across the chart to change the year. ▼ marks sourced events in Mongolia (hover for details)."
+    : "Solid = women, dashed = men; shading = gender gap. Gold = Mongolia, red = selected country. Drag across the chart to change the year.";
 
   // Clicking a line (or its end label) selects that country.
   view.addEventListener("click", (e, item) => {

@@ -103,7 +103,7 @@ function lineSpec(rows, events, state) {
     {
       name: "events",
       data: { values: events },
-      mark: { type: "point", shape: "triangle-down", filled: true, size: 90, color: "#444", y: { expr: "height - 6" } },
+      mark: { type: "point", shape: "triangle-down", filled: true, size: 90, color: "#8c5a6a", y: { expr: "height - 6" } },
       encoding: { x, tooltip: [{ field: "label", title: "Mongolia" }, { field: "year", title: "Year" },
                                { field: "description", title: "What happened" }, { field: "source", title: "Source" }] },
     },
@@ -111,7 +111,7 @@ function lineSpec(rows, events, state) {
       name: "overlay_event_labels",
       data: { values: events },
       transform: [{ calculate: "datum.year === 2019 ? -24 : -12", as: "dy" }],
-      mark: { type: "text", fontSize: 10, color: "#444", y: { expr: "height - 6" } },
+      mark: { type: "text", fontSize: 10, color: "#8c5a6a", y: { expr: "height - 6" } },
       encoding: { x, text: { field: "label" }, yOffset: { field: "dy", type: "quantitative", scale: null } },
     },
   );
@@ -121,7 +121,7 @@ function lineSpec(rows, events, state) {
     {
       name: "overlay_rule",
       data: { values: [{}] },
-      mark: { type: "rule", strokeDash: [4, 3], color: "#111", strokeWidth: 1.4 },
+      mark: { type: "rule", strokeDash: [4, 3], color: COLORS.ink, strokeWidth: 1.4 },
       encoding: { x: { datum: { expr: "selYear" }, type: "quantitative" } },
     },
     {

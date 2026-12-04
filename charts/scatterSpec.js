@@ -19,7 +19,8 @@ const SCATTER_X = {
   },
 };
 
-const COLORS = { mongolia: "#14915a", selected: "#e8702a", asia: "#555", context: "#c9c9c9" };
+// Warm pink theme: Mongolia = gold, selected = blood red, ink = deep wine.
+const COLORS = { mongolia: "#b07a00", selected: "#b3122e", asia: "#6e4a57", context: "#e3c9d1", ink: "#3b1a26", nodata: "#f7eaee" };
 
 function scatterSpec(rows, state) {
   const xf = state.scatterX;
@@ -82,7 +83,7 @@ function scatterSpec(rows, state) {
           value: "white",
         },
         fillOpacity: { value: 1 },
-        stroke: { condition: { test: `datum.iso3 === '${sel}'`, value: "#000" }, value: "#333" },
+        stroke: { condition: { test: `datum.iso3 === '${sel}'`, value: COLORS.ink }, value: "#6e4a57" },
         strokeWidth: { condition: { test: `datum.iso3 === '${sel}'`, value: 2.5 }, value: 1.2 },
         tooltip: [
           { field: "country", title: "Country" },
@@ -97,7 +98,7 @@ function scatterSpec(rows, state) {
       // Only Mongolia and the selected country are labeled; hover names the rest.
       name: "overlay_labels",
       data: { values: yearRows.filter(r => r.iso3 === sel || r.iso3 === "MNG") },
-      mark: { type: "text", align: "left", dx: 11, dy: -9, fontSize: 12, fontWeight: "bold", color: "#111" },
+      mark: { type: "text", align: "left", dx: 11, dy: -9, fontSize: 12, fontWeight: "bold", color: COLORS.ink },
       encoding: { x, y, text: { field: "country" } },
     },
   );

@@ -4,15 +4,15 @@
 const MATRIX_METRICS = {
   female_lfp: {
     label: "Female participation (%)",
-    scheme: "blues", domain: [20, 80], format: ".1f", unit: "%",
+    range: ["#fdeaf0", "#f4a9bf", "#de5f86", "#a3214b", "#5c0b26"], domain: [20, 35, 50, 65, 80], format: ".1f", unit: "%",
   },
   lfp_change_pp: {
     label: "Change in female participation since 1990 (pp)",
-    scheme: "redblue", domain: [-15, 15], domainMid: 0, format: "+.1f", unit: " pp",
+    range: ["#8a0a1f", "#e0707f", "#fbf1f3", "#c19ad3", "#5e2a85"], domain: [-15, -7.5, 0, 7.5, 15], format: "+.1f", unit: " pp",
   },
   gender_gap_pp: {
     label: "Gender gap: male − female participation (pp)",
-    scheme: "purples", domain: [0, 50], format: ".1f", unit: " pp",
+    range: ["#f8eef8", "#e2bfe0", "#b97ab8", "#7f3b80", "#45144a"], domain: [0, 12.5, 25, 37.5, 50], format: ".1f", unit: " pp",
   },
 };
 
@@ -38,7 +38,7 @@ function matrixSpec(rows, state, countryOrder) {
         axis: {
           labelFontSize: 13, labelPadding: 10, labelLimit: 220,
           labelExpr: "datum.value === 'Mongolia' ? '★ Mongolia (default)' : datum.value",
-          labelColor: { condition: { test: "datum.value === 'Mongolia'", value: COLORS.mongolia }, value: "#333" },
+          labelColor: { condition: { test: "datum.value === 'Mongolia'", value: COLORS.mongolia }, value: COLORS.ink },
           labelFontWeight: { condition: { test: `datum.value === '${state.countryName}' || datum.value === 'Mongolia'`, value: "bold" }, value: "normal" },
         },
       },
@@ -52,10 +52,9 @@ function matrixSpec(rows, state, countryOrder) {
                axis: { title: null, values: [1990, 1995, 2000, 2005, 2010, 2015, 2020, 2023], format: "d", grid: false, labelFontSize: 11 } },
           x2: { field: "x1" },
           color: {
-            condition: { test: "datum.value === null", value: "#e6e6e6" },
+            condition: { test: "datum.value === null", value: COLORS.nodata },
             field: "value", type: "quantitative",
-            scale: Object.assign({ scheme: m.scheme, domain: m.domain, clamp: true },
-                                 m.domainMid !== undefined ? { domainMid: m.domainMid } : {}),
+            scale: { range: m.range, domain: m.domain, clamp: true },
             legend: { title: m.label, orient: "bottom", gradientLength: 260, titleLimit: 400, direction: "horizontal" },
           },
           tooltip: [
@@ -69,7 +68,7 @@ function matrixSpec(rows, state, countryOrder) {
         // Outline of the selected year (column)
         name: "overlay_year",
         data: { values: [{ x0: yr - 0.5, x1: yr + 0.5 }] },
-        mark: { type: "rect", fill: null, stroke: "#111", strokeWidth: 1.5, strokeDash: [4, 3] },
+        mark: { type: "rect", fill: null, stroke: COLORS.ink, strokeWidth: 1.5, strokeDash: [4, 3] },
         encoding: { x: { field: "x0", type: "quantitative" }, x2: { field: "x1" }, y: null },
       },
       {
@@ -82,8 +81,8 @@ function matrixSpec(rows, state, countryOrder) {
       {
         // Outline of the selected country (row)
         name: "overlay_row",
-        data: { values: [{ country: state.countryName, x0: 1989.5, x1: 2023.5 }] },
-        mark: { type: "rect", fill: null, stroke: "#111", strokeWidth: 2.5, strokeDash: [] },
+        data: { values: state.country === "MNG" ? [] : [{ country: state.countryName, x0: 1989.5, x1: 2023.5 }] },
+        mark: { type: "rect", fill: null, stroke: COLORS.selected, strokeWidth: 2.5, strokeDash: [] },
         encoding: { x: { field: "x0", type: "quantitative" }, x2: { field: "x1" } },
       },
     ],
