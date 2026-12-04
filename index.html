@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Women, Work and Development: Mongolia and Nine Countries, 1990–2023</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script src="lib/vega.min.js"></script>
+  <script src="lib/vega-lite.min.js"></script>
+  <script src="lib/vega-embed.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Women, Work and Development: Mongolia and Nine Countries, 1990–2023</h1>
+    <p class="lede">How do economic development and fertility relate to changes in women's labor-force
+      participation? Mongolia's rate barely moved between 1990 and 2023, while Germany's rose by
+      more than 10 points and China's fell by almost 13. Built for university students and general
+      readers interested in gender, economics and development: pick a country and year, and every
+      chart follows. The charts show associations, not causes.</p>
+  </header>
+
+  <div class="sticky">
+  <section class="controls" aria-label="Dashboard controls">
+    <label>Country
+      <select id="country-select"></select>
+    </label>
+    <label class="year-control">Year <strong id="year-value">2023</strong>
+      <input id="year-slider" type="range" min="1990" max="2023" step="1" value="2023" aria-label="Selected year">
+    </label>
+    <button id="reset" type="button">Reset (Mongolia, 2023)</button>
+  </section>
+
+  <p id="summary" class="summary" aria-live="polite"></p>
+  </div>
+
+  <main class="grid">
+    <section class="card wide">
+      <div class="card-head">
+        <h2>1 · Which countries changed most since 1990, and when?</h2>
+        <label>Color shows
+          <select id="matrix-metric">
+            <option value="female_lfp">Female participation (%)</option>
+            <option value="lfp_change_pp" selected>Change since 1990 (pp)</option>
+            <option value="gender_gap_pp">Gender gap (male − female)</option>
+          </select>
+        </label>
+      </div>
+      <div id="matrix" class="chart" role="img" aria-label="Country by year matrix"></div>
+      <p class="hint">Click any cell to select that country and year. Mongolia is the first row; the
+        outlined row and dashed column show the current selection.</p>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>2 · Do richer or lower-fertility countries have higher participation?</h2>
+        <div class="toggles">
+          <fieldset>
+            <legend class="sr-only">x-axis</legend>
+            <label><input type="radio" name="scatter-x" value="gdp_pc_ppp" checked> GDP per capita</label>
+            <label><input type="radio" name="scatter-x" value="fertility"> Fertility</label>
+          </fieldset>
+          <label><input type="checkbox" id="trajectory"> Show trajectory 1990–2023</label>
+        </div>
+      </div>
+      <div id="scatter" class="chart" role="img" aria-label="Scatterplot of participation against GDP per capita or fertility"></div>
+      <p class="hint"><span class="dot filled"></span> Asia &nbsp; <span class="dot hollow"></span> Other benchmarks &nbsp;
+        <span class="dot mng"></span> Mongolia &nbsp; <span class="dot sel"></span> Selected. Hover a point for its country.
+        <span id="corr"></span></p>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>3 · How did Mongolia change compared with another country?</h2>
+        <fieldset class="toggles">
+          <legend class="sr-only">Line chart mode</legend>
+          <label><input type="radio" name="line-mode" value="female" checked> Women only</label>
+          <label><input type="radio" name="line-mode" value="gender"> Women vs. men</label>
+        </fieldset>
+      </div>
+      <div id="line" class="chart" role="img" aria-label="Participation over time for Mongolia and the selected country"></div>
+      <p class="hint" id="line-hint">Blue = Mongolia, orange = selected country, gray = others. Click a line to select
+        that country; drag across the chart to change the year. ▼ marks sourced events in Mongolia (hover for details).</p>
+    </section>
+    <section class="card">
+      <div class="card-head">
+        <h2>4 · Where are the study countries, and how do they compare in the selected year?</h2>
+      </div>
+      <div id="map" class="chart" role="img" aria-label="World map of the ten study countries"></div>
+      <p class="hint">Same metric and year as the matrix. Study countries have a dark border; light gray = not in the study. Thick black outline = selected
+        country, blue outline = Mongolia. Click a study country to select it.</p>
+    </section>
+
+    <section class="card findings">
+      <h2>What the data show</h2>
+      <ul>
+        <li><strong>Growth alone did not raise women's participation.</strong> China's GDP per capita grew
+          13.6× from 1990 to 2023, yet women's participation fell 12.9 pp (73.1% → 60.2%).</li>
+        <li><strong>Mongolia barely moved (+1.0 pp)</strong> while its GDP per capita grew 2.4× and fertility
+          fell from 4.5 to 2.7 births per woman. Its gender gap <em>widened</em> from 11.8 to 17.0 pp.</li>
+        <li><strong>Germany, Australia and South Korea gained 9–11 pp</strong>, and their gender gaps
+          narrowed (Germany: 27.3 → 10.7 pp).</li>
+        <li><strong>The cross-country link with income grew stronger over time:</strong> r between log GDP per
+          capita and women's participation was 0.04 in 1990, 0.49 in 2010 and 0.71 in 2023 (n = 10).
+          Fertility was negatively associated in every year shown (r = −0.26 to −0.55).</li>
+      </ul>
+      <p class="hint">Descriptive associations across ten countries; they do not show cause. Try the
+        scatterplot's year control and trajectory toggle to see these patterns move.</p>
+    </section>
+  </main>
+
+  <section class="notes">
+    <h2>Definitions</h2>
+    <dl>
+      <dt>Labor-force participation</dt>
+      <dd>Share of people aged 15+ who are working or looking for work (ILO modeled estimates). It is not
+        the employment rate and says nothing about pay, hours or job quality.</dd>
+      <dt>Percentage points (pp)</dt>
+      <dd>The arithmetic difference between two percentages: 50% to 55% is +5 pp.</dd>
+      <dt>Gender gap</dt>
+      <dd>Male participation minus female participation, in pp.</dd>
+      <dt>GDP per capita, PPP</dt>
+      <dd>Output per person in constant 2021 international dollars, adjusted for price differences between
+        countries. It is an average, not individual income.</dd>
+      <dt>Fertility rate</dt>
+      <dd>Births per woman if she lived through her childbearing years at that year's age-specific rates.</dd>
+      <dt>Correlation (r)</dt>
+      <dd>How closely two measures move together, from −1 to +1, across the ten countries in one year.
+        With ten countries it is descriptive only and does not show cause.</dd>
+    </dl>
+
+    <h2>Data and limitations</h2>
+    <p id="coverage"></p>
+    <ul>
+      <li>Participation values are ILO modeled estimates; the 1990s rely more on imputation, and estimates are revised between releases.</li>
+      <li>Mongolia's jump from 51.7% (2018) to 57.9% (2019) likely reflects a change in survey data.</li>
+      <li>National averages hide differences by age, education and urban or rural area.</li>
+      <li>Ten purposively chosen countries cannot represent Asia or the world.</li>
+    </ul>
+
+    <h2>Sources</h2>
+    <ol>
+      <li>World Bank, World Development Indicators: <a href="https://data.worldbank.org/indicator/SL.TLF.CACT.FE.ZS">SL.TLF.CACT.FE.ZS</a>,
+        <a href="https://data.worldbank.org/indicator/SL.TLF.CACT.MA.ZS">SL.TLF.CACT.MA.ZS</a>,
+        <a href="https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD">NY.GDP.PCAP.PP.KD</a>,
+        <a href="https://data.worldbank.org/indicator/SP.DYN.TFRT.IN">SP.DYN.TFRT.IN</a>,
+        <a href="https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG">NY.GDP.MKTP.KD.ZG</a>.</li>
+      <li>Mongolia events: <span id="event-sources"></span></li>
+      <li>Country boundaries: <a href="https://www.naturalearthdata.com/">Natural Earth</a> 1:110m (public domain), via
+        <a href="https://github.com/topojson/world-atlas">world-atlas</a> (ISC license).</li>
+      <li>Built with <a href="https://vega.github.io/vega-lite/">Vega-Lite</a> and
+        <a href="https://github.com/vega/vega-embed">Vega-Embed</a> (BSD-3-Clause).</li>
+    </ol>
+    <p class="team">Amina (ee2234) and Murun (te2137) · Information Visualization, Fall 2026 ·
+      <a href="https://github.com/murnbn/Information-Visualization-Project">Source code</a></p>
+  </section>
+
+  <script src="charts/matrixSpec.js"></script>
+  <script src="charts/scatterSpec.js"></script>
+  <script src="charts/lineSpec.js"></script>
+  <script src="charts/mapSpec.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

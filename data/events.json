@@ -1,0 +1,34 @@
+[
+  {
+    "iso3": "MNG",
+    "year": 1990,
+    "label": "Democratic revolution",
+    "description": "Peaceful 1990 revolution and first multi-party elections; in December 1990 the Little Khural resolved to begin the transition to a market economy.",
+    "source": "Britannica, History of Mongolia: Mongolia since 1990",
+    "url": "https://www.britannica.com/topic/history-of-Mongolia/Mongolia-since-1990"
+  },
+  {
+    "iso3": "MNG",
+    "year": 2011,
+    "label": "Mining boom",
+    "description": "GDP growth reached 17.3% in 2011, driven by mining investment such as the Oyu Tolgoi copper-gold mine.",
+    "source": "World Bank, Mongolia Quarterly Economic Update, February 2012",
+    "url": "https://www.worldbank.org/en/news/feature/2012/02/28/mongolia-quarterly-economic-update-february-2012"
+  },
+  {
+    "iso3": "MNG",
+    "year": 2019,
+    "label": "Data jump",
+    "description": "Female participation rises from 51.7% (2018) to 57.9% (2019) and falls back by 2021. This pattern in the ILO modeled estimates likely reflects a change in survey data rather than a real shift.",
+    "source": "Project data inspection (WDI SL.TLF.CACT.FE.ZS)",
+    "url": "https://data.worldbank.org/indicator/SL.TLF.CACT.FE.ZS?locations=MN"
+  },
+  {
+    "iso3": "MNG",
+    "year": 2020,
+    "label": "COVID-19",
+    "description": "The economy contracted by 4.4% in 2020 during the COVID-19 pandemic.",
+    "source": "World Bank press release, April 19, 2022",
+    "url": "https://www.worldbank.org/en/news/press-release/2022/04/19/mongolia-reforms-crucial-to-navigate-stronger-headwinds"
+  }
+]

@@ -1,0 +1,82 @@
+// Graph 1 — Country × year matrix (task 1: which countries changed most, and when?)
+// One rect per country-year. Colour shows the metric chosen in the menu.
+
+const MATRIX_METRICS = {
+  female_lfp: {
+    label: "Female participation (%)",
+    scheme: "blues", domain: [20, 80], format: ".1f", unit: "%",
+  },
+  lfp_change_pp: {
+    label: "Change in female participation since 1990 (pp)",
+    scheme: "redblue", domain: [-15, 15], domainMid: 0, format: "+.1f", unit: " pp",
+  },
+  gender_gap_pp: {
+    label: "Gender gap: male − female participation (pp)",
+    scheme: "purples", domain: [0, 50], format: ".1f", unit: " pp",
+  },
+};
+
+function matrixSpec(rows, state, countryOrder) {
+  const m = MATRIX_METRICS[state.matrixMetric];
+  const field = state.matrixMetric;
+  const sel = state.country, yr = state.year;
+
+  return {
+    $schema: "https://vega.github.io/schema/vega-lite/v5.json",
+    width: "container",
+    height: 300,
+    data: { values: rows },
+    transform: [
+      { calculate: `datum['${field}']`, as: "value" },
+      { calculate: "datum.year - 0.5", as: "x0" },
+      { calculate: "datum.year + 0.5", as: "x1" },
+    ],
+    encoding: {
+      y: {
+        field: "country", type: "nominal", sort: countryOrder, title: null,
+        axis: {
+          labelFontSize: 12,
+          labelFontWeight: { condition: { test: `datum.value === '${state.countryName}' || datum.value === 'Mongolia'`, value: "bold" }, value: "normal" },
+        },
+      },
+    },
+    layer: [
+      {
+        name: "cells",
+        mark: { type: "rect", cursor: "pointer", invalid: null },
+        encoding: {
+          x: { field: "x0", type: "quantitative", scale: { domain: [1989.5, 2023.5], nice: false, zero: false },
+               axis: { title: null, values: [1990, 1995, 2000, 2005, 2010, 2015, 2020, 2023], format: "d", grid: false, labelFontSize: 11 } },
+          x2: { field: "x1" },
+          color: {
+            condition: { test: "datum.value === null", value: "#e6e6e6" },
+            field: "value", type: "quantitative",
+            scale: Object.assign({ scheme: m.scheme, domain: m.domain, clamp: true },
+                                 m.domainMid !== undefined ? { domainMid: m.domainMid } : {}),
+            legend: { title: m.label, orient: "bottom", gradientLength: 260, titleLimit: 400, direction: "horizontal" },
+          },
+          tooltip: [
+            { field: "country", title: "Country" },
+            { field: "year", title: "Year" },
+            { field: "value", title: m.label, format: m.format },
+          ],
+        },
+      },
+      {
+        // Outline of the selected year (column)
+        name: "overlay_year",
+        data: { values: [{ x0: yr - 0.5, x1: yr + 0.5 }] },
+        mark: { type: "rect", fill: null, stroke: "#111", strokeWidth: 1.5, strokeDash: [4, 3] },
+        encoding: { x: { field: "x0", type: "quantitative" }, x2: { field: "x1" }, y: null },
+      },
+      {
+        // Outline of the selected country (row)
+        name: "overlay_row",
+        data: { values: [{ country: state.countryName, x0: 1989.5, x1: 2023.5 }] },
+        mark: { type: "rect", fill: null, stroke: "#111", strokeWidth: 2.5 },
+        encoding: { x: { field: "x0", type: "quantitative" }, x2: { field: "x1" } },
+      },
+    ],
+    config: { view: { stroke: null }, axis: { domain: false, ticks: false } },
+  };
+}

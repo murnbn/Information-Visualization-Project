@@ -1,0 +1,146 @@
+{
+ "generated": "2026-12-04",
+ "years": [
+  1990,
+  2023
+ ],
+ "countries": [
+  {
+   "iso3": "MNG",
+   "country": "Mongolia",
+   "region_group": "Asia",
+   "iso_num": "496",
+   "lon": 103.8,
+   "lat": 46.9
+  },
+  {
+   "iso3": "CHN",
+   "country": "China",
+   "region_group": "Asia",
+   "iso_num": "156",
+   "lon": 103.0,
+   "lat": 34.0
+  },
+  {
+   "iso3": "JPN",
+   "country": "Japan",
+   "region_group": "Asia",
+   "iso_num": "392",
+   "lon": 138.5,
+   "lat": 36.5
+  },
+  {
+   "iso3": "KOR",
+   "country": "South Korea",
+   "region_group": "Asia",
+   "iso_num": "410",
+   "lon": 127.9,
+   "lat": 36.4
+  },
+  {
+   "iso3": "IND",
+   "country": "India",
+   "region_group": "Asia",
+   "iso_num": "356",
+   "lon": 79.0,
+   "lat": 22.5
+  },
+  {
+   "iso3": "IDN",
+   "country": "Indonesia",
+   "region_group": "Asia",
+   "iso_num": "360",
+   "lon": 117.0,
+   "lat": -2.5
+  },
+  {
+   "iso3": "SWE",
+   "country": "Sweden",
+   "region_group": "Benchmark",
+   "iso_num": "752",
+   "lon": 16.0,
+   "lat": 62.5
+  },
+  {
+   "iso3": "DEU",
+   "country": "Germany",
+   "region_group": "Benchmark",
+   "iso_num": "276",
+   "lon": 10.4,
+   "lat": 51.1
+  },
+  {
+   "iso3": "USA",
+   "country": "United States",
+   "region_group": "Benchmark",
+   "iso_num": "840",
+   "lon": -98.5,
+   "lat": 39.5
+  },
+  {
+   "iso3": "AUS",
+   "country": "Australia",
+   "region_group": "Benchmark",
+   "iso_num": "036",
+   "lon": 134.0,
+   "lat": -25.0
+  }
+ ],
+ "indicators": [
+  {
+   "code": "SL.TLF.CACT.FE.ZS",
+   "field": "female_lfp",
+   "status": "ok",
+   "rows": 340,
+   "missing": 0,
+   "missing_by_country": {},
+   "min": 25.998,
+   "max": 73.09,
+   "source_updated": "2026-11-11"
+  },
+  {
+   "code": "SL.TLF.CACT.MA.ZS",
+   "field": "male_lfp",
+   "status": "ok",
+   "rows": 340,
+   "missing": 0,
+   "missing_by_country": {},
+   "min": 63.191,
+   "max": 85.112,
+   "source_updated": "2026-11-11"
+  },
+  {
+   "code": "NY.GDP.PCAP.PP.KD",
+   "field": "gdp_pc_ppp",
+   "status": "ok",
+   "rows": 340,
+   "missing": 0,
+   "missing_by_country": {},
+   "min": 1666.814,
+   "max": 74351.672,
+   "source_updated": "2026-11-11"
+  },
+  {
+   "code": "SP.DYN.TFRT.IN",
+   "field": "fertility",
+   "status": "ok",
+   "rows": 340,
+   "missing": 0,
+   "missing_by_country": {},
+   "min": 0.721,
+   "max": 4.5,
+   "source_updated": "2026-11-11"
+  },
+  {
+   "code": "NY.GDP.MKTP.KD.ZG",
+   "field": "gdp_growth",
+   "status": "ok",
+   "rows": 340,
+   "missing": 0,
+   "missing_by_country": {},
+   "min": -13.127,
+   "max": 17.291,
+   "source_updated": "2026-11-11"
+  }
+ ]
+}
