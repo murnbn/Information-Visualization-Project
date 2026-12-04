@@ -28,8 +28,9 @@ on the left edge slides in a panel explaining every term (participation, pp, gen
 | **4. World map** (geomap, complex-layout requirement) | Where are the study countries, and how do they compare in the selected year? | Colored by the same metric and year as the matrix; study countries have a dark border. Click a country to select it. |
 
 **Linking:** every view reads and writes the same `selectedCountry` and `selectedYear`. The country
-dropdown, year slider and reset button (Mongolia, 2023) give keyboard access to the same state.
-An explanation panel under the matrix pops up after every selection: it says which view the selection came from and explains the values in plain language (rank out of 10 countries, what a percentage point means, the gender gap per 100 men and women, income compared with Mongolia, fertility compared with the 2.1 replacement level) and adds sourced historical context for that country and period. Mongolia, the default country, is green in every view. A "What the data show" panel states the main findings. A summary line shows the selected country's value, rank, change since 1990, gender gap, GDP per
+dropdown and reset button (Mongolia, 2023) give keyboard access to the same state; with the matrix focused, the
+← → arrow keys change the year.
+An explanation panel in a sticky right-hand sidebar (it stays in view while you scroll and scrolls on its own) pops up after every selection: it says which view the selection came from and explains the values in plain language (rank out of 10 countries, what a percentage point means, the gender gap per 100 men and women, income compared with Mongolia, fertility compared with the 2.1 replacement level) and adds sourced historical context for that country and period. Mongolia, the default country, is green in every view. A "What the data show" panel states the main findings. A summary line shows the selected country's value, rank, change since 1990, gender gap, GDP per
 capita, fertility and GDP growth for the selected year.
 
 ## Project structure

@@ -64,7 +64,7 @@ const STEPS = [
   {
     target: ".controls",
     title: "Your controls",
-    text: "Everything on this page follows one <strong>country</strong> and one <strong>year</strong>. Pick them here with the menu and the slider, or by clicking any chart. <strong>Reset</strong> always brings you back to Mongolia in 2023.",
+    text: "Everything on this page follows one <strong>country</strong> and one <strong>year</strong>. Pick a country from the menu here, or click any chart: a square in the matrix sets both the country and the year, and dragging across the line chart changes the year. <strong>Reset</strong> always brings you back to Mongolia in 2023.",
     before: async () => { setSelection({ country: "MNG", year: 2023 }, "tour"); setMetric("lfp_change_pp"); },
   },
   {
@@ -80,7 +80,7 @@ const STEPS = [
   {
     target: "#explain",
     title: "Click a square, get an explanation",
-    text: "We just selected <strong>China in 2000</strong> for you. This panel explains the numbers in plain words: the rank out of 10 countries, the gap between men and women, income and family size, and what was happening in that country at the time, with a source.",
+    text: "We just selected <strong>China in 2000</strong> for you. This panel on the right stays in place while you scroll (and scrolls on its own). It explains the numbers in plain words: the rank out of 10 countries, the gap between men and women, income and family size, and what was happening in that country at the time, with a source.",
     before: async () => { setSelection({ country: "CHN", year: 2000 }, "tour"); await wait(250); },
   },
   {
@@ -116,7 +116,7 @@ const STEPS = [
   {
     target: null,
     title: "You're ready to explore",
-    text: "We've reset the page to <span class='mng-text'>Mongolia in 2023</span>. Try clicking China, Germany or India in the matrix and read the explanation under it. You can restart this tour from the <strong>Guided tour</strong> button at the top.",
+    text: "We've reset the page to <span class='mng-text'>Mongolia in 2023</span>. Try clicking China, Germany or India in the matrix and read the explanation on the right. You can restart this tour from the <strong>Guided tour</strong> button at the top.",
     before: async () => {
       setCheckbox("trajectory", false);
       setSelection({ country: "MNG", year: 2023 }, "reset");
@@ -231,3 +231,11 @@ document.addEventListener("keydown", (e) => {
   if (Tour.active && e.key === "ArrowRight") Tour.next();
   if (Tour.active && e.key === "ArrowLeft") Tour.back();
 });
+
+// Keep the sticky sidebar just below the top bar, whatever its height.
+function syncBarHeight() {
+  const h = document.getElementById("topbar").offsetHeight;
+  document.documentElement.style.setProperty("--bar-h", h + "px");
+}
+window.addEventListener("resize", syncBarHeight);
+syncBarHeight();

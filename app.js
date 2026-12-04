@@ -117,7 +117,7 @@ const ORIGIN = {
   init: "Default view", reset: "Reset", matrix: "You clicked the matrix", map: "You clicked the map",
   scatter: "You clicked the scatterplot", "line-click": "You clicked the line chart",
   "line-drag": "You dragged the line chart", dropdown: "You chose from the country menu",
-  slider: "You moved the year slider", tour: "Guided tour example",
+  keyboard: "You used the arrow keys", tour: "Guided tour example",
 };
 const ordinal = (n) => n + (["th", "st", "nd", "rd"][((n % 100) - 20) % 10] || ["th", "st", "nd", "rd"][n % 100] || "th");
 const pct = (v) => v.toFixed(1) + "%";
@@ -213,13 +213,11 @@ function renderExplain(source) {
       These figures show what happened alongside each other; they do not prove one caused the other.</p>`;
 
   if (source !== "init") { box.classList.remove("pop"); void box.offsetWidth; box.classList.add("pop"); }
-  $("selected-chip").innerHTML = `Selected: <strong>${r.country}, ${r.year}</strong> · explained under the matrix`;
+  $("selected-chip").innerHTML = `Selected: <strong>${r.country}, ${r.year}</strong> · explained on the right →`;
 }
 
 function syncControls() {
   $("country-select").value = state.country;
-  $("year-slider").value = state.year;
-  $("year-value").textContent = state.year;
 }
 
 // `source` tells render() which view started the change, so a chart being
@@ -250,7 +248,13 @@ function wireControls() {
     select.appendChild(opt);
   }
   select.addEventListener("change", () => setSelection({ country: select.value }, "dropdown"));
-  $("year-slider").addEventListener("input", (e) => setSelection({ year: +e.target.value }, "slider"));
+  // Keyboard year control: with the matrix focused, ← → move one year.
+  $("matrix").addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    e.preventDefault();
+    const yr = Math.max(1990, Math.min(2023, state.year + (e.key === "ArrowRight" ? 1 : -1)));
+    if (yr !== state.year) setSelection({ year: yr }, "keyboard");
+  });
   $("reset").addEventListener("click", () => setSelection(DEFAULT, "reset"));
 
   $("matrix-metric").addEventListener("change", (e) => { state.matrixMetric = e.target.value; Promise.all([renderMatrix(), renderMap()]).catch(showError); });
