@@ -24,7 +24,7 @@ function matrixSpec(rows, state, countryOrder) {
   return {
     $schema: "https://vega.github.io/schema/vega-lite/v5.json",
     width: "container",
-    height: 300,
+    height: 430,
     data: { values: rows },
     transform: [
       { calculate: `datum['${field}']`, as: "value" },
@@ -34,8 +34,11 @@ function matrixSpec(rows, state, countryOrder) {
     encoding: {
       y: {
         field: "country", type: "nominal", sort: countryOrder, title: null,
+        scale: { paddingInner: 0.22, paddingOuter: 0.1 },
         axis: {
-          labelFontSize: 12,
+          labelFontSize: 13, labelPadding: 10, labelLimit: 220,
+          labelExpr: "datum.value === 'Mongolia' ? '★ Mongolia (default)' : datum.value",
+          labelColor: { condition: { test: "datum.value === 'Mongolia'", value: COLORS.mongolia }, value: "#333" },
           labelFontWeight: { condition: { test: `datum.value === '${state.countryName}' || datum.value === 'Mongolia'`, value: "bold" }, value: "normal" },
         },
       },
@@ -70,10 +73,17 @@ function matrixSpec(rows, state, countryOrder) {
         encoding: { x: { field: "x0", type: "quantitative" }, x2: { field: "x1" }, y: null },
       },
       {
+        // Mongolia (default, reference country): always outlined in green
+        name: "overlay_mongolia",
+        data: { values: [{ country: "Mongolia", x0: 1989.5, x1: 2023.5 }] },
+        mark: { type: "rect", fill: null, stroke: COLORS.mongolia, strokeWidth: 4 },
+        encoding: { x: { field: "x0", type: "quantitative" }, x2: { field: "x1" } },
+      },
+      {
         // Outline of the selected country (row)
         name: "overlay_row",
         data: { values: [{ country: state.countryName, x0: 1989.5, x1: 2023.5 }] },
-        mark: { type: "rect", fill: null, stroke: "#111", strokeWidth: 2.5 },
+        mark: { type: "rect", fill: null, stroke: "#111", strokeWidth: 2.5, strokeDash: [] },
         encoding: { x: { field: "x0", type: "quantitative" }, x2: { field: "x1" } },
       },
     ],

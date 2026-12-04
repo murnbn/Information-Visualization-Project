@@ -53,7 +53,7 @@ function mapSpec(rows, state, countries) {
       {
         name: "overlay_selected",
         data: geo,
-        transform: [{ filter: `datum.id === '${selNum}'` }],
+        transform: [{ filter: `datum.id === '${selNum}' && datum.id !== '496'` }],
         mark: { type: "geoshape", fill: null, stroke: "#111", strokeWidth: 2.2 },
       },
       {

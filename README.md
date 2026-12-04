@@ -10,18 +10,26 @@ from 1990 to 2023? Mongolia is the central case, compared with China, Japan, Sou
 Indonesia, Sweden, Germany, the United States and Australia. The dashboard shows associations,
 not causes.
 
+## Opening page, guided tour and definitions
+
+The site opens with an introduction that states the title, the research question and why it matters. Readers can
+**enter the dashboard** directly or **start the guided tour**, a 10-step walkthrough that highlights each control and
+chart in turn, sets example selections (e.g. China's 1990–2023 trajectory) and explains what each view is for. The tour
+can be restarted from the **Guided tour** button and navigated with the arrow keys (Esc closes it). A **Definitions** tab
+on the left edge slides in a panel explaining every term (participation, pp, gender gap, PPP, fertility, log scale…).
+
 ## The four linked views
 
 | View | Task | Interaction |
 | --- | --- | --- |
 | **1. Country × year matrix** | Which countries changed most since 1990, and when? | Metric menu (level, change since 1990, gender gap). Click a cell to select that country and year. |
 | **2. Relationship scatterplot** | Do richer or lower-fertility countries have higher women's participation? | x-axis toggle (GDP per capita, log / fertility). Trajectory toggle draws the selected country's 1990–2023 path. Click a point to select it. A caption reports the Pearson r across the ten countries for the selected year. |
-| **3. Line chart** | How did Mongolia change compared with another country, and has the gender gap narrowed? | Mongolia is always blue, the selected country orange. Toggle women only / women vs. men (gap shaded). Click a line to select it; drag across the chart to change the year. ▼ markers show sourced Mongolia events. |
+| **3. Line chart** | How did Mongolia change compared with another country, and has the gender gap narrowed? | Mongolia is always green, the selected country orange. Toggle women only / women vs. men (gap shaded). Click a line to select it; drag across the chart to change the year. ▼ markers show sourced Mongolia events. |
 | **4. World map** (geomap, complex-layout requirement) | Where are the study countries, and how do they compare in the selected year? | Colored by the same metric and year as the matrix; study countries have a dark border. Click a country to select it. |
 
 **Linking:** every view reads and writes the same `selectedCountry` and `selectedYear`. The country
 dropdown, year slider and reset button (Mongolia, 2023) give keyboard access to the same state.
-A "What the data show" panel states the main findings. A summary line shows the selected country's value, rank, change since 1990, gender gap, GDP per
+An explanation panel under the matrix pops up after every selection: it says which view the selection came from and explains the values in plain language (rank out of 10 countries, what a percentage point means, the gender gap per 100 men and women, income compared with Mongolia, fertility compared with the 2.1 replacement level) and adds sourced historical context for that country and period. Mongolia, the default country, is green in every view. A "What the data show" panel states the main findings. A summary line shows the selected country's value, rank, change since 1990, gender gap, GDP per
 capita, fertility and GDP growth for the selected year.
 
 ## Project structure
@@ -29,7 +37,8 @@ capita, fertility and GDP growth for the selected year.
 ```
 index.html            page layout, controls, definitions, sources
 styles.css            layout and styling
-app.js                loads data, holds shared state, links the views
+app.js                loads data, holds shared state, links the views, writes the explanation panel
+tour.js               opening page, guided tour and definitions drawer
 charts/matrixSpec.js  Vega-Lite spec for the matrix
 charts/scatterSpec.js Vega-Lite spec for the scatterplot + trajectory, correlation helper
 charts/lineSpec.js    Vega-Lite spec for the line chart + event markers
@@ -39,7 +48,8 @@ prepare_data.py       builds data/*.json from the World Bank zips in raw/
 raw/                  the five World Bank CSV downloads (zipped, as downloaded)
 data/history.json     340 country-year rows, 5 indicators + derived fields
 data/metadata.json    country order and coverage report
-data/events.json      sourced Mongolia events
+data/events.json      sourced Mongolia events (line chart markers)
+data/context.json     sourced historical context per country and period (explanation panel)
 data/countries-110m.json  Natural Earth 1:110m boundaries (TopoJSON, from world-atlas)
 data/README.md        sources, processing steps, inspection results, limitations
 docs/proposal.pdf     submitted proposal

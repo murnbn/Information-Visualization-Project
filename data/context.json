@@ -1,0 +1,92 @@
+[
+  {
+    "iso3": "MNG", "from": 1990, "to": 1996,
+    "text": "Mongolia had just left one-party socialism. After the peaceful 1990 democratic revolution and the first multi-party elections, the government began moving to a market economy in December 1990, privatizing state assets.",
+    "source": "Britannica, History of Mongolia: Mongolia since 1990",
+    "url": "https://www.britannica.com/topic/history-of-Mongolia/Mongolia-since-1990"
+  },
+  {
+    "iso3": "MNG", "from": 2010, "to": 2014,
+    "text": "Mongolia was in a mining boom. Construction of the Oyu Tolgoi copper-gold mine pushed GDP growth to 17.3% in 2011, one of the fastest rates in the world, yet women's participation barely moved.",
+    "source": "World Bank, Mongolia Quarterly Economic Update, Feb 2012",
+    "url": "https://www.worldbank.org/en/news/feature/2012/02/28/mongolia-quarterly-economic-update-february-2012"
+  },
+  {
+    "iso3": "MNG", "from": 2019, "to": 2019,
+    "text": "Mongolia's rate jumps from 51.7% in 2018 to 57.9% in 2019 and falls back by 2021. This pattern in the ILO modeled estimates most likely reflects a change in the underlying survey data, not a real one-year surge.",
+    "source": "Project data inspection (WDI SL.TLF.CACT.FE.ZS)",
+    "url": "https://data.worldbank.org/indicator/SL.TLF.CACT.FE.ZS?locations=MN"
+  },
+  {
+    "iso3": "MNG", "from": 2020, "to": 2021,
+    "text": "The COVID-19 pandemic hit Mongolia's export economy: the World Bank reports a 4.4% contraction in 2020 and only 1.4% growth in 2021.",
+    "source": "World Bank press release, April 19, 2022",
+    "url": "https://www.worldbank.org/en/news/press-release/2022/04/19/mongolia-reforms-crucial-to-navigate-stronger-headwinds"
+  },
+  {
+    "iso3": "CHN", "from": 1996, "to": 2005,
+    "text": "China was restructuring its state-owned enterprises. After 1997 the reforms accelerated, employment of urban residents fell sharply, and women left the labor force in large numbers, many of them older workers through early retirement.",
+    "source": "Giles et al., Center for Retirement Research at Boston College",
+    "url": "https://crr.bc.edu/working-papers/economic-restructuring-and-retirement-in-urban-china"
+  },
+  {
+    "iso3": "CHN", "from": 2006, "to": 2023,
+    "text": "Even as incomes kept rising, women's participation kept falling faster than men's, widening the gender gap, with an especially steep decline after 2010 (IMF analysis of ILO data).",
+    "source": "IMF Working Paper WP/21/138",
+    "url": "https://www.imf.org/-/media/files/publications/wp/2021/english/wpiea2021138-print-pdf.pdf"
+  },
+  {
+    "iso3": "JPN", "from": 1990, "to": 2012,
+    "text": "Japan's female participation was among the lowest in the developed world in the 1990s. Many women traditionally left their jobs when they had children.",
+    "source": "Council on Foreign Relations, Spotlight on Japan",
+    "url": "https://www.cfr.org/womens-participation-in-global-economy/case-studies/japan"
+  },
+  {
+    "iso3": "JPN", "from": 2013, "to": 2023,
+    "text": "In 2013 Prime Minister Shinzo Abe made \"womenomics\" a core pillar of Japan's growth strategy, to counter an ageing, shrinking workforce. Women's participation rose afterwards, although cultural pressures remained strong.",
+    "source": "Council on Foreign Relations, Spotlight on Japan",
+    "url": "https://www.cfr.org/womens-participation-in-global-economy/case-studies/japan"
+  },
+  {
+    "iso3": "KOR", "from": 1997, "to": 1999,
+    "text": "The 1997 Asian financial crisis hit South Korea hard: its currency and stock market collapsed and an IMF rescue package was needed. Recovery in 1998–1999 was rapid.",
+    "source": "Wikipedia, 1997 Asian financial crisis",
+    "url": "https://en.wikipedia.org/wiki/1997_Asian_financial_crisis"
+  },
+  {
+    "iso3": "IDN", "from": 1997, "to": 2000,
+    "text": "The 1997 Asian financial crisis hit Indonesia harder than any other country: output fell sharply, poverty rose significantly.",
+    "source": "IMF Independent Evaluation Office, Capital Account Crises: Indonesia, Korea, Brazil",
+    "url": "https://ieo.imf.org/-/media/ieo/files/evaluations/completed/07-28-2003-imf-and-recent-capital-account-crises-indonesia-korea-brazil/capital-account-crises-chapter-2.pdf"
+  },
+  {
+    "iso3": "IND", "from": 2005, "to": 2018,
+    "text": "Despite fast economic growth, India's female participation fell. The World Bank links this to the collapse of farm jobs after 2005, which were not replaced by other jobs seen as suitable for women; the ILO adds that changes in survey methods also contributed.",
+    "source": "World Bank blog, \"Since 2005, fewer jobs for women in India\"; ILO Research Paper No. 10",
+    "url": "https://blogs.worldbank.org/en/endpovertyinsouthasia/pathways-prosperity-e-symposium-9"
+  },
+  {
+    "iso3": "SWE", "from": 1990, "to": 1995,
+    "text": "Sweden went through a severe banking and economic crisis: GDP fell for three years in a row (1991–1993), unemployment rose by about 9 percentage points and banks had to be nationalized.",
+    "source": "Flodén (2012), CEPR Discussion Paper DP9095",
+    "url": "https://cepr.org/publications/DP9095"
+  },
+  {
+    "iso3": "DEU", "from": 2007, "to": 2023,
+    "text": "In 2007 Germany replaced its means-tested child-raising allowance with Elterngeld, paying about two-thirds of a parent's previous net earnings for up to 12–14 months. Research finds it sped up mothers' return to work.",
+    "source": "Bergemann & Riphahn (2023), Journal of Population Economics",
+    "url": "https://link.springer.com/article/10.1007/s00148-021-00878-7"
+  },
+  {
+    "iso3": "USA", "from": 2008, "to": 2011,
+    "text": "The Great Recession (December 2007 to June 2009) was the longest US downturn since World War II. Unemployment rose from 5% to a peak of 10% in October 2009.",
+    "source": "U.S. Bureau of Labor Statistics, The Recession of 2007–2009",
+    "url": "https://www.bls.gov/spotlight/2012/recession"
+  },
+  {
+    "iso3": "AUS", "from": 2003, "to": 2012,
+    "text": "Australia was riding a mining boom driven by Asian, especially Chinese, demand. Commodity prices more than doubled, the unemployment rate fell and incomes rose strongly.",
+    "source": "Reserve Bank of Australia, Kearns & Lowe (2011)",
+    "url": "https://www.rba.gov.au/publications/rdp/2011/2011-07/introduction.html"
+  }
+]

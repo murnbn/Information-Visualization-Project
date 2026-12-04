@@ -19,7 +19,7 @@ const SCATTER_X = {
   },
 };
 
-const COLORS = { mongolia: "#2f6fd0", selected: "#e8702a", asia: "#555", context: "#c9c9c9" };
+const COLORS = { mongolia: "#14915a", selected: "#e8702a", asia: "#555", context: "#c9c9c9" };
 
 function scatterSpec(rows, state) {
   const xf = state.scatterX;

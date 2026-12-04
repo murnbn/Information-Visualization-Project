@@ -33,6 +33,7 @@ high-income benchmarks.
 | `history.json` | 340 rows: `iso3`, `country`, `region_group`, `year`, the five indicators, and derived fields |
 | `metadata.json` | Country list and order, indicator coverage from the last run |
 | `countries-110m.json` | Natural Earth 1:110m country boundaries (public domain), TopoJSON from the world-atlas package; joined to the data by ISO numeric code (`iso_num`) |
+| `context.json` | Short, sourced descriptions of what was happening in each country in specific periods (e.g. the 1997 Asian financial crisis, Germany's 2007 Elterngeld reform); shown in the explanation panel. Every entry has a source URL. |
 | `events.json` | Sourced Mongolia events shown as markers on the line chart (written by hand; each has a source URL) |
 
 ## Processing (`prepare_data.py`)

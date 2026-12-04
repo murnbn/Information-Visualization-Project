@@ -11,6 +11,73 @@
   <script src="lib/vega-embed.min.js"></script>
 </head>
 <body>
+  <!-- ===== Opening page ===== -->
+  <section id="intro" class="intro" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+    <div class="intro-card">
+      <p class="eyebrow">Information Visualization · Amina &amp; Murun · Fall 2026</p>
+      <h1 id="intro-title" class="intro-title">Women, Work &amp; <em>Development</em></h1>
+      <p class="intro-sub">Mongolia and nine countries, 1990–2023</p>
+
+      <div class="intro-question">
+        <span class="label">Our question</span>
+        <p>How do economic development and fertility relate to changes in women's labor-force participation?</p>
+      </div>
+
+      <p class="intro-lede">We often expect a growing economy to bring more women into paid work. The data tell a more
+        complicated story. Between 1990 and 2023, <strong class="mng-text">Mongolia's</strong> average income grew 2.4×, yet
+        the share of women working or looking for work rose by only 1 percentage point. <strong>China's</strong> income grew
+        13.6× while women's participation <em>fell</em> by almost 13 points, and <strong>Germany's</strong> women gained 11 points.
+        This dashboard lets you explore why.</p>
+
+      <div class="intro-grid">
+        <div class="intro-feature"><h3>Spot the change</h3><p>A country × year matrix shows who gained, who lost, and when.</p></div>
+        <div class="intro-feature"><h3>Test the relationship</h3><p>Does more income or fewer children go with more women at work?</p></div>
+        <div class="intro-feature"><h3>Compare over time</h3><p>Follow Mongolia next to any other country, women against men.</p></div>
+        <div class="intro-feature"><h3>See where</h3><p>A world map places all ten countries; click any of them to explore.</p></div>
+      </div>
+
+      <div class="intro-actions">
+        <button id="enter-btn" class="btn-primary" type="button">Enter the dashboard</button>
+        <button id="tour-btn" class="btn-secondary" type="button">Start the guided tour</button>
+        <p class="intro-note">Explore on your own, or let the tour explain each chart in about two minutes.
+          Scroll down to fade this introduction out. Data: World Bank, 10 countries × 34 years.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Definitions drawer (slides in from the left) ===== -->
+  <button id="defs-tab" class="defs-tab" type="button" aria-controls="defs-drawer" aria-expanded="false">Definitions</button>
+  <div id="defs-backdrop" class="defs-backdrop" hidden></div>
+  <aside id="defs-drawer" class="defs-drawer" aria-label="Definitions" aria-hidden="true">
+    <div class="defs-head">
+      <h2>Definitions</h2>
+      <button id="defs-close" class="defs-close" type="button" aria-label="Close definitions">×</button>
+    </div>
+    <dl>
+      <dt>Labor-force participation</dt>
+      <dd>The share of people aged 15+ who are <strong>working or looking for work</strong> (ILO modeled estimates).
+        It is not the employment rate and says nothing about pay, hours or job quality.</dd>
+      <dt>Percentage points (pp)</dt>
+      <dd>The plain difference between two percentages: going from 50% to 55% is <strong>+5 pp</strong> (not +5%).</dd>
+      <dt>Gender gap</dt>
+      <dd>Men's participation minus women's participation, in pp. A gap of 20 pp means about 20 more men than women
+        out of every 100 are in the labor force.</dd>
+      <dt>GDP per capita, PPP</dt>
+      <dd>Average economic output per person, in constant 2021 international dollars and adjusted for price differences
+        between countries. We use it as a measure of average income, not of any one person's income.</dd>
+      <dt>Fertility rate</dt>
+      <dd>The average number of children a woman would have at that year's birth rates. About <strong>2.1</strong> is the
+        “replacement level” at which a population keeps its size without migration.</dd>
+      <dt>GDP growth</dt>
+      <dd>How much the economy grew (or shrank, if negative) compared with the year before.</dd>
+      <dt>Correlation (r)</dt>
+      <dd>How closely two measures move together across the ten countries in one year, from −1 to +1. With ten
+        countries it is descriptive only and does not show cause.</dd>
+      <dt>Log scale</dt>
+      <dd>On the scatterplot's income axis, each step to the right multiplies income (e.g. $1k → $10k → $100k), so poor
+        and rich countries both fit on one chart.</dd>
+    </dl>
+  </aside>
   <header>
     <h1>Women, Work and Development: Mongolia and Nine Countries, 1990–2023</h1>
     <p class="lede">How do economic development and fertility relate to changes in women's labor-force
@@ -29,13 +96,13 @@
       <input id="year-slider" type="range" min="1990" max="2023" step="1" value="2023" aria-label="Selected year">
     </label>
     <button id="reset" type="button">Reset (Mongolia, 2023)</button>
+    <button id="tour-again" type="button" class="btn-ghost">Guided tour</button>
+    <span id="selected-chip" class="chip"></span>
   </section>
-
-  <p id="summary" class="summary" aria-live="polite"></p>
   </div>
 
   <main class="grid">
-    <section class="card wide">
+    <section class="card wide" id="card-matrix">
       <div class="card-head">
         <h2>1 · Which countries changed most since 1990, and when?</h2>
         <label>Color shows
@@ -47,11 +114,21 @@
         </label>
       </div>
       <div id="matrix" class="chart" role="img" aria-label="Country by year matrix"></div>
-      <p class="hint">Click any cell to select that country and year. Mongolia is the first row; the
-        outlined row and dashed column show the current selection.</p>
+      <p class="hint"><strong>How to read:</strong> each row is a country, each column a year, and each square's
+        color is that country's value in that year (see the color key). <span class="mng-text">★ Mongolia</span>, our
+        default country, is always outlined in green. <strong>Click any square</strong> to select that country and year;
+        the black outline and dashed column show your selection, and the explanation below updates.</p>
+
+      <article id="explain" class="explain" aria-live="polite">
+        <div class="explain-head">
+          <span id="explain-origin" class="origin"></span>
+          <h3 id="explain-title"></h3>
+        </div>
+        <div id="explain-body"></div>
+      </article>
     </section>
 
-    <section class="card">
+    <section class="card" id="card-scatter">
       <div class="card-head">
         <h2>2 · Do richer or lower-fertility countries have higher participation?</h2>
         <div class="toggles">
@@ -69,7 +146,7 @@
         <span id="corr"></span></p>
     </section>
 
-    <section class="card">
+    <section class="card" id="card-line">
       <div class="card-head">
         <h2>3 · How did Mongolia change compared with another country?</h2>
         <fieldset class="toggles">
@@ -79,19 +156,19 @@
         </fieldset>
       </div>
       <div id="line" class="chart" role="img" aria-label="Participation over time for Mongolia and the selected country"></div>
-      <p class="hint" id="line-hint">Blue = Mongolia, orange = selected country, gray = others. Click a line to select
+      <p class="hint" id="line-hint">Green = Mongolia, orange = selected country, gray = others. Click a line to select
         that country; drag across the chart to change the year. ▼ marks sourced events in Mongolia (hover for details).</p>
     </section>
-    <section class="card">
+    <section class="card" id="card-map">
       <div class="card-head">
         <h2>4 · Where are the study countries, and how do they compare in the selected year?</h2>
       </div>
       <div id="map" class="chart" role="img" aria-label="World map of the ten study countries"></div>
       <p class="hint">Same metric and year as the matrix. Study countries have a dark border; light gray = not in the study. Thick black outline = selected
-        country, blue outline = Mongolia. Click a study country to select it.</p>
+        country, green outline = Mongolia. Click a study country to select it.</p>
     </section>
 
-    <section class="card findings">
+    <section class="card findings" id="card-findings">
       <h2>What the data show</h2>
       <ul>
         <li><strong>Growth alone did not raise women's participation.</strong> China's GDP per capita grew
@@ -110,25 +187,7 @@
   </main>
 
   <section class="notes">
-    <h2>Definitions</h2>
-    <dl>
-      <dt>Labor-force participation</dt>
-      <dd>Share of people aged 15+ who are working or looking for work (ILO modeled estimates). It is not
-        the employment rate and says nothing about pay, hours or job quality.</dd>
-      <dt>Percentage points (pp)</dt>
-      <dd>The arithmetic difference between two percentages: 50% to 55% is +5 pp.</dd>
-      <dt>Gender gap</dt>
-      <dd>Male participation minus female participation, in pp.</dd>
-      <dt>GDP per capita, PPP</dt>
-      <dd>Output per person in constant 2021 international dollars, adjusted for price differences between
-        countries. It is an average, not individual income.</dd>
-      <dt>Fertility rate</dt>
-      <dd>Births per woman if she lived through her childbearing years at that year's age-specific rates.</dd>
-      <dt>Correlation (r)</dt>
-      <dd>How closely two measures move together, from −1 to +1, across the ten countries in one year.
-        With ten countries it is descriptive only and does not show cause.</dd>
-    </dl>
-
+    <p class="hint">Definitions of every term are in the <strong>Definitions</strong> tab on the left edge of the screen.</p>
     <h2>Data and limitations</h2>
     <p id="coverage"></p>
     <ul>
@@ -160,5 +219,6 @@
   <script src="charts/lineSpec.js"></script>
   <script src="charts/mapSpec.js"></script>
   <script src="app.js"></script>
+  <script src="tour.js"></script>
 </body>
 </html>
