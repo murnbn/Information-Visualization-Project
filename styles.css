@@ -321,3 +321,46 @@ button:hover { background: #fdf1f4; }
 /* leave a gutter on the left for the Definitions bookmark */
 body { padding-left: 64px; }
 @media (max-width: 700px) { body { padding-left: 46px; } }
+
+/* ===== Pip, the opening-page mascot ===== */
+.intro-card { position: relative; }
+.pip {
+  position: absolute; top: -86px; left: 40px; width: 80px; height: 93px; z-index: 3;
+  cursor: pointer; user-select: none; will-change: transform;
+}
+.pip-svg { width: 100%; height: 100%; overflow: visible; transform-origin: 50% 100%; }
+.pip.flip .pip-svg { transform: scaleX(-1); }
+.pip.walking .pip-svg { animation: pip-bob .42s ease-in-out infinite; }
+.pip.walking .pip-leg-l { animation: pip-step .42s ease-in-out infinite; transform-origin: 51px 112px; }
+.pip.walking .pip-leg-r { animation: pip-step .42s ease-in-out infinite reverse; transform-origin: 69px 112px; }
+.pip-ear-l { transform-origin: 44px 54px; animation: pip-ear 3.2s ease-in-out infinite; }
+.pip-ear-r { transform-origin: 76px 54px; animation: pip-ear 3.2s ease-in-out infinite .4s; }
+.pip-eyes { transform-origin: 60px 68px; animation: pip-blink 4.5s infinite; }
+.pip-arm { transform-origin: 38px 90px; }
+.pip.waving .pip-arm { animation: pip-wave .5s ease-in-out 4; }
+.pip.hopping .pip-svg { animation: pip-hop .6s cubic-bezier(.3,.7,.4,1); }
+.pip-case { transform-origin: 92px 104px; }
+.pip.walking .pip-case { animation: pip-swing .42s ease-in-out infinite; }
+.pip-say {
+  position: absolute; bottom: 100px; left: 50%; transform: translateX(-50%) scale(.8); opacity: 0;
+  background: #fff; color: #8c1c3b; border: 2px solid #f3b8c8; border-radius: 14px; padding: 4px 10px;
+  font: 600 .8rem system-ui, sans-serif; white-space: nowrap; pointer-events: none;
+  transition: opacity .25s, transform .25s; box-shadow: 0 4px 12px rgba(140,28,59,.15);
+}
+.pip-say::after { content: ""; position: absolute; left: 50%; bottom: -7px; transform: translateX(-50%) rotate(45deg);
+  width: 10px; height: 10px; background: #fff; border-right: 2px solid #f3b8c8; border-bottom: 2px solid #f3b8c8; }
+.pip-say.show { opacity: 1; transform: translateX(-50%) scale(1); }
+.pip-heart { position: absolute; pointer-events: none; font-size: 18px; color: #e0476f; animation: pip-heart 1.2s ease-out forwards; }
+@keyframes pip-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+.pip.flip.walking .pip-svg { animation-name: pip-bob-flip; }
+@keyframes pip-bob-flip { 0%,100% { transform: scaleX(-1) translateY(0); } 50% { transform: scaleX(-1) translateY(-3px); } }
+@keyframes pip-step { 0%,100% { transform: rotate(14deg); } 50% { transform: rotate(-14deg); } }
+@keyframes pip-swing { 0%,100% { transform: rotate(5deg); } 50% { transform: rotate(-5deg); } }
+@keyframes pip-ear { 0%,85%,100% { transform: rotate(0); } 90% { transform: rotate(-10deg); } 95% { transform: rotate(6deg); } }
+@keyframes pip-blink { 0%,93%,100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+@keyframes pip-wave { 0%,100% { transform: rotate(0); } 50% { transform: rotate(-70deg); } }
+@keyframes pip-hop { 0%,100% { transform: translateY(0) scaleY(1); } 15% { transform: translateY(0) scaleY(.88); } 50% { transform: translateY(-26px) scaleY(1.04); } }
+.pip.flip.hopping .pip-svg { animation-name: pip-hop-flip; }
+@keyframes pip-hop-flip { 0%,100% { transform: scaleX(-1) translateY(0) scaleY(1); } 15% { transform: scaleX(-1) scaleY(.88); } 50% { transform: scaleX(-1) translateY(-26px) scaleY(1.04); } }
+@keyframes pip-heart { 0% { opacity: 1; transform: translate(0,0) scale(.6); } 100% { opacity: 0; transform: translate(var(--dx), -60px) scale(1.2); } }
+@media (prefers-reduced-motion: reduce) { .pip, .pip * { animation: none !important; transition: none !important; } }

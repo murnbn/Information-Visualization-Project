@@ -25,6 +25,51 @@ document.addEventListener("keydown", (e) => {
 });
 document.getElementById("enter-btn").focus();
 
+// ---------- Pip, the opening-page mascot ----------
+(function pip() {
+  const el = document.getElementById("pip");
+  const say = document.getElementById("pip-say");
+  if (!el) return;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const lines = ["Hi! Let's explore!", "Click Enter or take the tour!", "Women at work! 💼", "Mongolia is in gold ★", "So many charts! 💕"];
+  let x = 40, dir = 1, pauseUntil = 0, last = performance.now(), stopped = false;
+  const speak = (text, ms = 2200) => { say.textContent = text; say.classList.add("show"); setTimeout(() => say.classList.remove("show"), ms); };
+  const anim = (cls, ms) => { el.classList.add(cls); setTimeout(() => el.classList.remove(cls), ms); };
+  function hearts() {
+    for (let i = 0; i < 6; i++) {
+      const h = document.createElement("span");
+      h.className = "pip-heart"; h.textContent = "♥";
+      h.style.left = 26 + Math.random() * 20 + "px"; h.style.top = 10 + Math.random() * 20 + "px";
+      h.style.setProperty("--dx", (Math.random() * 60 - 30) + "px");
+      h.style.animationDelay = i * 0.08 + "s";
+      el.appendChild(h); setTimeout(() => h.remove(), 1600);
+    }
+  }
+  el.addEventListener("click", () => { hearts(); anim("hopping", 600); speak(lines[Math.floor(Math.random() * lines.length)]); pauseUntil = performance.now() + 1500; });
+  setTimeout(() => { anim("waving", 2000); speak(lines[0]); }, 700);
+  if (reduced) return;
+  function step(now) {
+    if (stopped || intro.classList.contains("gone")) return;
+    const dt = Math.min(50, now - last); last = now;
+    const max = el.parentElement.clientWidth - el.offsetWidth - 20;
+    if (now < pauseUntil) { el.classList.remove("walking"); }
+    else {
+      el.classList.add("walking");
+      x += dir * dt * 0.045;
+      if (x > max || x < 20) {           // turn around at the card edges
+        x = Math.max(20, Math.min(max, x)); dir *= -1; el.classList.toggle("flip", dir < 0);
+        pauseUntil = now + 1400; anim("waving", 2000);
+        if (Math.random() < 0.6) speak(lines[1 + Math.floor(Math.random() * (lines.length - 1))]);
+      } else if (Math.random() < 0.0025) {  // now and then: stop for a hop
+        pauseUntil = now + 900; anim("hopping", 600);
+      }
+    }
+    el.style.left = x + "px";
+    requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+})();
+
 // ---------- definitions drawer ----------
 const Drawer = {
   el: document.getElementById("defs-drawer"),
